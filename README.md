@@ -106,9 +106,6 @@ npx live-server
 - Farklı sesli alarm seçenekleri
 - Kullanıcı arayüzünün iyileştirilmesi
 
-## Proje Durumu
-
-Geliştirme ve test aşamasındadır.
 
 ## Projenin Amacı
 
