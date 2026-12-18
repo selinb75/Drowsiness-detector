@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uyuklama Dedektörü</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        header {
+            margin-bottom: 28px;
+        }
+
+        .tag {
+            color: #38bdf8;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin: 10px 0;
+        }
+
+        header p {
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        /* Butonlar */
+
+        .butonlar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #baslat {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        #durdur {
+            background: #334155;
+            color: #e2e8f0;
+        }
+
+        #baglan {
+            background: transparent;
+            border: 1px solid #64748b;
+            color: #e2e8f0;
+        }
+
+        button:hover:not(:disabled) {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Kamera ve Canvas */
+
+        .kamera-alani {
+            background: #020617;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        #kamera {
+            display: none;
+        }
+
+        #tuval {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-width: 640px;
+            margin: auto;
+        }
+
+        /* Durum kartları */
+
+        .durum-paneli {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .kart {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .kart h3 {
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 0 0 12px;
+        }
+
+        .kart p {
+            font-size: 22px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        #earDegeri {
+            color: #38bdf8;
+        }
+
+        #alarmDurumu {
+            color: #4ade80;
+        }
+
+        #arduinoDurumu {
+            color: #f87171;
+        }
+
+        /* JavaScript ile kullanacağımız durum renkleri */
+
+        .aktif {
+            color: #4ade80 !important;
+        }
+
+        .uyari {
+            color: #f87171 !important;
+        }
+
+        /* Mobil uyumluluk */
+
+        @media (max-width: 500px) {
+            .durum-paneli {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .butonlar button {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <span class="tag">COMPUTER VISION • ARDUINO</span>
+            <h1>Uyuklama Dedektörü</h1>
+            <p>Gerçek zamanlı göz takibi ve uyarı sistemi</p>
+        </header>
+
+        <div class="butonlar">
+            <button id="baslat">Kamerayı Başlat</button>
+            <button id="durdur" disabled>Durdur</button>
+            <button id="baglan">Arduino'ya Bağlan</button>
+        </div>
+
+        <div class="kamera-alani">
+            <video id="kamera" autoplay muted playsinline></video>
+
+            <canvas id="tuval" width="640" height="480"></canvas>
+        </div>
+
+        <section class="durum-paneli">
+
+            <div class="kart">
+                <h3>Göz Durumu</h3>
+                <p id="gozDurumu">Bekleniyor</p>
+            </div>
+
+            <div class="kart">
+                <h3>EAR Değeri</h3>
+                <p id="earDegeri">0.00</p>
+            </div>
+
+            <div class="kart">
+                <h3>Alarm Durumu</h3>
+                <p id="alarmDurumu">Pasif</p>
+            </div>
+
+            <div class="kart">
+                <h3>Arduino Bağlantısı</h3>
+                <p id="arduinoDurumu">Bağlı değil</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
