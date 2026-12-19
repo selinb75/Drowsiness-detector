@@ -115,3 +115,8 @@ bir tespit ve uyarı sistemi geliştirmektir.
 
 Bu proje eğitim ve prototip geliştirme amacıyla
 hazırlanmıştır. Sertifikalı bir güvenlik sistemi değildir.
+
+## Proje Demosu
+https://github.com/user-attachments/assets/7a8bc03b-04e7-41f4-aaf8-b3d93e142b98
+
+
