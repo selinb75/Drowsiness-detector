@@ -98,13 +98,7 @@ npx live-server
 > Web Serial API desteği için Google Chrome veya
 > Microsoft Edge kullanılması önerilir.
 
-## Planlanan Geliştirmeler
 
-- Görüntü işleme performansının optimizasyonu
-- Dinamik EAR eşik değeri
-- Uyuklama sayısının kaydedilmesi
-- Farklı sesli alarm seçenekleri
-- Kullanıcı arayüzünün iyileştirilmesi
 
 
 ## Projenin Amacı
